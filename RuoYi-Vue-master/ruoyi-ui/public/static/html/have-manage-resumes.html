@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Manage Resumes - JobGrids Job Portal HTML Template.</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.svg" />
+    <!-- Place favicon.ico in the root directory -->
+
+    <!-- Web Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- ========================= CSS here ========================= -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/LineIcons.2.0.css" />
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <link rel="stylesheet" href="assets/css/tiny-slider.css" />
+    <link rel="stylesheet" href="assets/css/glightbox.min.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  <!--设置元素隐藏，点击radio注册元素显现-->
+  <style>
+    .hidden{
+        display:none;
+    }
+  </style>
+</head>
+
+<body>
+    <!--[if lte IE 9]>
+      <p class="browserupgrade">
+        You are using an <strong>outdated</strong> browser. Please
+        <a href="https://browsehappy.com/">upgrade your browser</a> to improve
+        your experience and security.
+      </p>
+    <![endif]-->
+
+    <div id="loading-area"></div>
+
+    <!-- Start Header Area -->
+    <header class="header">
+      <div class="navbar-area">
+        <div class="container">
+
+          <div class="row align-items-center">
+
+            <div class="col-lg-12">
+              <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand logo" href="index-hr.html">
+                  <img class="logo1" src="assets/images/logo/logo.svg" alt="Logo" />
+                </a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse"
+                        data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent">
+                  <ul id="nav" class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                      <a  href="index-hr.html">主页</a>
+                    </li>
+
+
+
+                    <li class="nav-item">
+                      <a  href="browse-jobs.html">职位搜索</a>
+                    </li>
+
+                    <li class="nav-item " ><a href="#"class="active">职位管理 </a>
+                      <ul class="sub-menu">
+                        <li><a  href="post-job.html">发布职位</a></li>
+                        <li><a href="manage-jobs.html">职位查看与编辑</a></li>
+                        <li><a  class="active" href="have-manage-resumes.html">已处理申请</a></li>
+                        <li><a  href="manage-resumes.html">待处理申请</a></li>
+
+                      </ul>
+                    </li>
+
+
+
+                    <li class="nav-item">
+                      <a href="blog-grid-sidebar.html">论坛</a></li>
+                    </li>
+
+                    <li class="nav-item"><a href="contact.html">联系我们 </a> </li>
+
+
+                    <li class="nav-item"><a href="#">其他</a>
+                      <ul class="sub-menu">
+                        <!-- <li><a href="index.html" onclick="logout()">Log Out</a></li> -->
+                        <li><a onclick="checkloginuser()">Personal Info</a></li>
+                        <li><a href="about-us.html" onclick="addtoken()">About Us</a></li>
+                        <li><a href="job-list.html">Job List</a></li>
+                        <li><a href="job-details.html">Job Details</a></li>
+                        <li><a href="resume.html">Resume Page</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="faq.html">Faq</a></li>
+                        <li><a href="pricing.html">Our Pricing</a></li>
+                        <li><a href="404.html">404 Error</a></li>
+                        <li><a href="mail-success.html">Mail Success</a></li>
+                      </ul>
+                    </li>
+
+                    <li class="nav-item">
+                      <a href="#">个人中心</a>
+                      <ul class="sub-menu">
+                        <li><a href="showhrinfo.html">信息编辑</a></li>
+
+                        <li><a href="job-alerts.html">消息提醒</a></li>
+                        <li><a href="manage-blog.html">管理博客</a></li>
+                      </ul>
+                    </li>
+                    <li class="nav-item login">
+
+                      <a href="showhrinfo.html" id="shownameid" >
+                      </a>
+                      <ul class="sub-menu">
+                        <li><a href="index.html" onclick="logout()">退出登录</a></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+                <!-- navbar collapse -->
+                <!--登录显示用户名的地方，点击进入到个人中心界面-->
+
+
+
+              </nav>
+              <!-- navbar -->
+            </div>
+          </div>
+          <!-- row -->
+        </div>
+        <!-- container -->
+      </div>
+      <!-- navbar area -->
+    </header>
+    <!-- End Header Area -->
+
+    <!-- Main Content Start -->
+    <div class="manage-resumes section">
+        <div class="container">
+            <div class="resume-inner">
+                <div class="row">
+                    <!-- Start Main Content -->
+                    <div class="col-lg-4 col-12">
+                        <div class="dashbord-sidebar">
+                            <ul>
+                                <li class="heading">职位管理</li>
+                                <!-- <li><a href="resume.html"><i class="lni lni-clipboard"></i> My Resume</a></li> -->
+                                <li><a  href="post-job.html"><i class="lni lni-briefcase"></i> 发布职位</a></li>
+
+                                <li><a href="manage-jobs.html"><i class="lni lni-briefcase"></i> 职位查看与编辑</a></li>
+                                <li><a class="active" href="have-manage-resumes.html"><i class="lni lni-upload"></i> 已处理申请</a></li>
+                                <li><a    href="manage-resumes.html"><i class="lni lni-envelope"></i> 待处理申请</a></li>
+                                <!-- <li><a href="hr_manage-applications.html"><i class="lni lni-bookmark"></i> 职位查看 </a></li> -->
+                                <li><a href="notifications.html"><i class="lni lni-alarm"></i> 消息提醒 <span
+                                            class="notifi">5</span></a></li>
+                                <!-- <li><a href="change-password.html"><i class="lni lni-lock"></i> Change Password</a></li>
+                                <li><a href="index.html"><i class="lni lni-upload"></i> Sing Out</a></li> -->
+                            </ul>
+                        </div>
+                    </div>
+
+
+
+                    <!-- End Main Content -->
+                    <div class="col-lg-8 col-12">
+
+                    <!-- 基本信息开始-->
+                    <div class="row">
+                        <div class="col-lg-6 col-12">
+                            <div class="form-group">
+                            <input id="seekerbasicid" name="seekerbid" style="display:none">
+                            <label class="control-label">申请职位</label>
+                            <select required id="seekerdetailname" name="seekername" class="form-control">
+                              <option value="">请选择职位</option>
+                          </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="form-group">
+                              <label>处理结果</label>
+                              <select required class="select" id="operatatusid" name="operationstatus">
+                                <option value=3>全部</option>
+                                <option value=1>已通过</option>
+                                <option value=2>已拒绝</option>
+                              </select>
+                            </div>
+                          </div>
+                    </div>
+                    <br>
+                    <div class="form-group mb-8 button  text-right">
+                        <button class="btn " id="searchseeker" >搜索
+                        </button>
+                      </div>
+                      <br>
+
+                      <div class="inner-content">
+                        <div class="managejobalready-content">
+                          <div class="row align-items-center justify-content-center jobalready-list">
+                            <!--动态渲染内容插在这里面-->
+
+                          </div>
+                        </div>
+                        </div>
+
+
+
+
+                        <!-- Pagination -->
+                        <div class="pagination left pagination-md-center">
+                          <ul class="pagination-list"></ul>
+                        </div>
+                        <!-- End Pagination -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Main Content end -->
+
+
+
+                        <!-- Start Footer Area -->
+<footer class="footer">
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="inner">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="left">
+                                <p><a target="_blank" >软件工程大作业</a></p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="right">
+                                <ul>
+                                    <li><a href="privacy-policy.html">用户手册</a></li>
+                                    <li><a href="#">项目文档</a></li>
+                                    <li><a href="https://gitee.com/Yuan-Wi/software-engineering-team/tree/master/">gitee</a></li>
+                                    <li><a href="contact.html">联系我们</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Footer Middle -->
+    </footer>
+    <!--/ End Footer Area -->
+
+    <!-- ========================= scroll-top ========================= -->
+    <a href="#" class="scroll-top btn-hover">
+        <i class="lni lni-chevron-up"></i>
+    </a>
+
+    <!-- ========================= JS here ========================= -->
+    <script type="text/javascript" src="https://cdn.bootcss.com/jquery/3.4.1/jquery.min.js"></script>
+
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/tiny-slider.js"></script>
+    <script src="assets/js/glightbox.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script type="text/javascript">
+      //===========表单数据传到后台
+
+      function signup(){
+
+        $.ajax({
+          type: "POST",
+          dataType: "json",
+          url: "/jobpost",
+          data: $('#postjobform').serialize(),
+          success: function(result){
+            if(result.code==200){
+              alert("发布工作岗位成功，请等待管理员审核");
+              /*页面重定向到首页*/
+              window.location.href="http://localhost/frontindex";
+            }
+            else{
+              alert(result.code);
+            }
+          },
+          error : function(){
+            alert("发布工作失败!");
+          },
+        });
+      }
+       //================注册登录相关
+          //像后端传本地浏览器保存的token（当前登录用户）点击首页跳转的页面
+    function checkloginuser(){
+        //window.location.reload();
+
+      $.ajax({
+      url: "/mycheckloginuser",
+      type: "GET",
+      data: {token : window.localStorage.getItem("user")?window.localStorage.getItem("user"):"notoken"},
+      success: function(result){
+       // alert(result.code);
+        if(result.code==200){
+          if(result.msg=="hrlogin"){
+
+          location.href="http://localhost/static/html/showhrinfo.html";
+          }
+          else if(result.msg=="employeelogin"){window.location.href="http://localhost/static/html/showseekerinfo.html";}
+        }
+        else {
+          alert(result.code+result.msg);
+          }
+      },
+      error: function(){
+      alert("请刷新重试");
+      },
+    });
+
+    };
+  //其他业务请求从本地浏览器中存的token获取加入请求头
+
+  function logout(){
+   window.localStorage.removeItem('user');
+   location.href="http://localhost/static/html/index.html";
+  };
+  var loginuserinfo;//当前登录用户的角色和id
+  /*解析token*/
+  function sparsetoken(){
+  var token;
+    $(function(){
+    token = window.localStorage.getItem("user");//这可以得到当前登录用户的token
+    alert("user="+token);
+    alert(window.location.href);
+    //data.data.normal_login_token为发送Ajax获取到的token信息
+  var strings = token.split(".");//通过split()方法将token转为字符串数组
+  //取strings[1]数组中的第二个字符进行解析
+  var userinfo = JSON.parse(decodeURIComponent(escape(window.atob(strings[1].replace(/-/g, "+").replace(/_/g, "/")))));
+  loginuserinfo = userinfo;//赋给全局变量
+  //然后可以拿到解析后的数据，可以console.log()打印下，roleid是在表中的id，loginrole=hrlogin或seekerlogin
+  alert(userinfo.roleid+userinfo.loginrole+'userinfo');
+
+    });
+
+  };
+
+
+     //===========最初需要完成名字的显示
+    $(document).ready(function(){
+
+
+           /*   alert("新方法");*/
+              $.ajax({
+      url: "/mylogingetusername",
+      type: "GET",
+      data: {token : window.localStorage.getItem("user")?window.localStorage.getItem("user"):"notoken"},
+      success: function(result){
+       // alert(result.code);
+        if(result.code==200){
+
+        document.getElementById('shownameid').textContent = "欢迎"+result.msg+"登录";
+        }
+        else {
+          alert(result.code+result.msg);
+          }
+      },
+      error: function(){
+      alert("请刷新重试");
+      },
+    });
+          });
+
+          let pageNum = 1;
+          let pageSize = 10;
+          let total = 0;
+
+      //页面显示
+      $(document).ready(function(){
+        var seekerPosition = $('#seekerdetailname').val();//jobid
+        var status = $('#operatatusid').val();//1，2.还应该来个1+2.设置3
+        listSeeker();
+
+      });
+
+      $('#searchseeker').on('click', function() {
+        // 点击按钮时调用 searchseeker 函数
+        //console.log('执行搜索操作');
+        // 获取申请职位的值
+        var seekerPosition = $('#seekerdetailname').val();//jobid
+        var status = $('#operatatusid').val();//1，2.还应该来个1+2.设置3
+
+        console.log('申请职位:', seekerPosition);
+        console.log('申请人信息:', status);
+
+        listSeeker(seekerPosition,status);
+    });
+
+    </script>
+
+
+
+
+    <script>
+      function listSeeker(seekerPosition="",status=3){
+        token = window.localStorage.getItem("user");//这可以得到当前登录用户的token
+        //alert("user="+token);
+        //alert(window.location.href);
+        //data.data.normal_login_token为发送Ajax获取到的token信息
+        var strings = token.split(".");//通过split()方法将token转为字符串数组
+        //取strings[1]数组中的第二个字符进行解析
+        var userinfo = JSON.parse(decodeURIComponent(escape(window.atob(strings[1].replace(/-/g, "+").replace(/_/g, "/")))));
+        //loginuserinfo = userinfo;//赋给全局变量
+        //然后可以拿到解析后的数据，可以console.log()打印下，roleid是在表中的id，loginrole=hrlogin或seekerlogin
+
+
+        //var hrIdStr = $('[name=hrid]').val();
+        //var hrId = parseInt(hrIdStr, 10);  // 将字符串转换为整数
+        var hrId =userinfo.roleid;
+
+
+        if (isNaN(hrId)) {
+          alert('请输入有效的HR ID');
+          return;
+        }
+
+        var data = {
+          hrId: hrId,
+          seekerPosition:seekerPosition,
+          status:status,
+          pageNum: pageNum,
+          pageSize: pageSize
+        };
+
+
+        $.ajax({
+          url: '/system/job_seeker_relation/listByhrid_already',
+          type: 'get',
+          data: data,
+          dataType: 'json',
+          headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          success: function (res) {
+            console.log(res);
+            console.log("response ok for seekjobby hrid");
+            var html = '';
+            res.rows.forEach(function (item, index) {
+              var seeker = item.seekerInfo;
+              var relation = item.relationInfo;
+              var job=item.jobinfo;
+              var cvResultText = '';
+              if (relation.cvResult === '1') {
+                cvResultText = '已通过';
+              } else if (relation.cvResult === '2') {
+                cvResultText = '已拒绝';
+              }
+              html += `<div class="resume-item">
+                                <img src="assets/images/resume/candidate2.jpg" alt="Candidate">
+                                <div class="right">
+                                    <h3>
+                                        <a href="resume.html?id=${seeker.seekerId}">查看简历
+                                    </a>
+
+                                    </h3>
+
+                                    <ul class="experience">
+                                         <li>姓名： <span>${seeker.seekerName} </span></li>
+<!--                                        这里应该改成jobid的名称，但是返回的是另一个搜索了-->
+                                        <li>申请职位： <span>${job.jobName} </span></li>
+                                        <li>应届生： <span>${seeker.seekerIsfreshman} </span></li>
+                                        <li>专业: <span>${seeker.seekerMaj} </span></li>
+                                        <li>
+                                            <i class="lni lni-map-marker"></i>
+                                            <span>${seeker.seekerEdulvl} </span>，<span>${seeker.seekerSchname} </span>
+                                        </li>
+                                    </ul>
+                                    <ul class="skills">
+<!--                                        <li>Php</li>-->
+<!--                                        <li>jQuery</li>-->
+<!--                                        <li>WordPress</li>-->
+<!--                                        <li>CSS3</li>-->
+<!--                                        <li>HTML5</li>-->
+                                    <li>skiils: <span>${seeker.seekerAdv} </span></li>
+                                    </ul>
+                                    <div class="update-date">
+<!--                                        <p class="status">-->
+<!--                                            <strong>申请时间</strong> 2023年11月05日-->
+<!--                                        </p>-->
+                                        <div class="action-btn">
+                                            <a href="#">${cvResultText}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`;
+
+
+            });
+
+            total = res.total;
+            $('.jobalready-list').html(html);
+            updatePagination();
+          }
+        });
+      }
+
+
+      function getHrJobList(hrId){
+        var data = {
+            hrId: hrId
+        };
+        $.ajax({
+            url: '/system/job/listByhrid',
+            type: 'GET',
+            data: data,
+            dataType: 'json',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            success: function(res) {
+                console.log(res);
+                var options = '<option value="">全部</option>'; // 默认选项
+                res.rows.forEach(function(item) {
+                    options += '<option value="' + item.jobId + '">' + item.jobName + '</option>';
+                });
+                $('#seekerdetailname').html(options);
+            },
+            error: function(error) {
+                console.error("Error fetching job list:", error);
+            }
+        });
+    }
+
+    $(document).ready(function() {
+      //获取hrid
+        token = window.localStorage.getItem("user");//这可以得到当前登录用户的token
+        var strings = token.split(".");//通过split()方法将token转为字符串数组
+        var userinfo = JSON.parse(decodeURIComponent(escape(window.atob(strings[1].replace(/-/g, "+").replace(/_/g, "/")))));
+        var hrId =userinfo.roleid;
+        //获取工作列表
+        getHrJobList(hrId);
+    });
+
+    function updatePagination() {
+      const totalPages = Math.ceil(total / pageSize);
+      let paginationHtml = '';
+
+      paginationHtml += `<li><a href="#" id="prev-page"><i class="lni lni-arrow-left"></i></a></li>`;
+
+      for (let i = 1; i <= totalPages; i++) {
+          paginationHtml += `<li class="${i === pageNum ? 'active' : ''}"><a href="#" class="page-number" data-page="${i}">${i}</a></li>`;
+      }
+
+      paginationHtml += `<li><a href="#" id="next-page"><i class="lni lni-arrow-right"></i></a></li>`;
+
+      $('.pagination-list').html(paginationHtml);
+
+      // Disable previous button if on the first page
+      if (pageNum <= 1) {
+          $('#prev-page').parent().addClass('disabled');
+      } else {
+          $('#prev-page').parent().removeClass('disabled');
+      }
+
+      // Disable next button if on the last page
+      if (pageNum >= totalPages) {
+          $('#next-page').parent().addClass('disabled');
+      } else {
+          $('#next-page').parent().removeClass('disabled');
+      }
+  }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BlogDetailsMapper">
+    
+    <resultMap type="BlogDetails" id="BlogDetailsResult">
+        <result property="blogId"    column="blog_id"    />
+        <result property="blogTag"    column="blog_tag"    />
+        <result property="blogTitle"    column="blog_title"    />
+        <result property="blogContent"    column="blog_content"    />
+        <result property="blogDate"    column="blog_date"    />
+        <result property="blogViews"    column="blog_views"    />
+        <result property="blogCommentsNum"    column="blog_comments_num"    />
+        <result property="userId"    column="user_id"    />
+        <result property="userRole"    column="user_role"    />
+    </resultMap>
+
+    <sql id="selectBlogDetailsVo">
+        select blog_id, blog_tag, blog_title, blog_content, blog_date, blog_views, blog_comments_num, user_id, user_role from blog_details
+    </sql>
+    <select id="selectBlogAll" resultMap="BlogDetailsResult">
+        select * from blog_details  ORDER BY blog_views DESC
+    </select>
+    <select id="selectBlogAllfromto" parameterType="Map" resultMap="BlogDetailsResult">
+        select * from blog_details limit #{from} , #{to} ORDER BY blog_views DESC
+    </select>
+    <select id="selectBlogDetailsByKeyword" parameterType="Map" resultMap="BlogDetailsResult">
+
+        select * from blog_details where REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(blog_content, '·', ''), '——', ''), '-', ''), ';', ''), '；', ''), '。', ''), '.', ''), ' ', ''), ',', ''), '，', '') LIKE CONCAT('%', #{keyword}, '%') OR REPLACE(REPLACE(REPLACE(blog_tag, ' ', ''), ',', ''), '，', '') LIKE CONCAT('%', #{keyword}, '%') OR REPLACE(REPLACE(REPLACE(REPLACE(blog_title, '——', ''), ' ', ''), ',', ''), '，', '') LIKE CONCAT('%', #{keyword}, '%') ORDER BY blog_views DESC
+    </select>
+
+    <select id="selectBlogDetailsList" parameterType="BlogDetails" resultMap="BlogDetailsResult">
+        <include refid="selectBlogDetailsVo"/>
+        <where>  
+            <if test="blogTag != null  and blogTag != ''"> and blog_tag = #{blogTag}</if>
+            <if test="blogTitle != null  and blogTitle != ''"> and blog_title = #{blogTitle}</if>
+            <if test="blogContent != null  and blogContent != ''"> and blog_content = #{blogContent}</if>
+            <if test="blogDate != null "> and blog_date = #{blogDate}</if>
+            <if test="blogViews != null "> and blog_views = #{blogViews}</if>
+            <if test="blogCommentsNum != null "> and blog_comments_num = #{blogCommentsNum}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="userRole != null  and userRole != ''"> and user_role = #{userRole}</if>
+        </where>
+    </select>
+    
+    <select id="selectBlogDetailsByBlogId" parameterType="Long" resultMap="BlogDetailsResult">
+        <include refid="selectBlogDetailsVo"/>
+        where blog_id = #{blogId}
+    </select>
+        
+    <insert id="insertBlogDetails" parameterType="BlogDetails" useGeneratedKeys="true" keyProperty="blogId">
+        insert into blog_details
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="blogTag != null">blog_tag,</if>
+            <if test="blogTitle != null and blogTitle != ''">blog_title,</if>
+            <if test="blogContent != null and blogContent != ''">blog_content,</if>
+            <if test="blogDate != null">blog_date,</if>
+            <if test="blogViews != null">blog_views,</if>
+            <if test="blogCommentsNum != null">blog_comments_num,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="userRole != null and userRole != ''">user_role,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="blogTag != null">#{blogTag},</if>
+            <if test="blogTitle != null and blogTitle != ''">#{blogTitle},</if>
+            <if test="blogContent != null and blogContent != ''">#{blogContent},</if>
+            <if test="blogDate != null">#{blogDate},</if>
+            <if test="blogViews != null">#{blogViews},</if>
+            <if test="blogCommentsNum != null">#{blogCommentsNum},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="userRole != null and userRole != ''">#{userRole},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBlogDetails" parameterType="BlogDetails">
+        update blog_details
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="blogTag != null">blog_tag = #{blogTag},</if>
+            <if test="blogTitle != null and blogTitle != ''">blog_title = #{blogTitle},</if>
+            <if test="blogContent != null and blogContent != ''">blog_content = #{blogContent},</if>
+            <if test="blogDate != null">blog_date = #{blogDate},</if>
+            <if test="blogViews != null">blog_views = #{blogViews},</if>
+            <if test="blogCommentsNum != null">blog_comments_num = #{blogCommentsNum},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userRole != null and userRole != ''">user_role = #{userRole},</if>
+        </trim>
+        where blog_id = #{blogId}
+    </update>
+
+    <delete id="deleteBlogDetailsByBlogId" parameterType="Long">
+        delete from blog_details where blog_id = #{blogId}
+    </delete>
+
+    <delete id="deleteBlogDetailsByBlogIds" parameterType="String">
+        delete from blog_details where blog_id in 
+        <foreach item="blogId" collection="array" open="(" separator="," close=")">
+            #{blogId}
+        </foreach>
+    </delete>
+</mapper>

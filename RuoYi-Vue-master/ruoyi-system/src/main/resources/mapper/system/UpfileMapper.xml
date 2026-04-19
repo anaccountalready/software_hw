@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.UpfileMapper">
+    
+    <resultMap type="Upfile" id="UpfileResult">
+        <result property="fileId"    column="file_id"    />
+        <result property="fileName"    column="file_name"    />
+        <result property="fileSize"    column="file_size"    />
+        <result property="file"    column="file"    />
+        <result property="fileType"    column="file_type"    />
+    </resultMap>
+
+    <sql id="selectUpfileVo">
+        select file_id, file_name, file_size, file, file_type from upfile
+    </sql>
+
+    <select id="selectUpfileList" parameterType="Upfile" resultMap="UpfileResult">
+        <include refid="selectUpfileVo"/>
+        <where>  
+            <if test="fileName != null  and fileName != ''"> and file_name like concat('%', #{fileName}, '%')</if>
+            <if test="fileSize != null "> and file_size = #{fileSize}</if>
+            <if test="file != null  and file != ''"> and file = #{file}</if>
+            <if test="fileType != null  and fileType != ''"> and file_type = #{fileType}</if>
+        </where>
+    </select>
+    <select id="selectUpfileByFileId" parameterType="Long" resultMap="UpfileResult">
+        <include refid="selectUpfileVo"/>
+        where file_id = #{fileId}
+    </select>
+    
+   <insert id="insertUpfile" parameterType="Upfile" useGeneratedKeys="true" keyColumn="file_id" keyProperty="fileId">
+       insert into upfile
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="fileName != null and fileName != ''">file_name,</if>
+            <if test="fileSize != null">file_size,</if>
+            <if test="file != null and file != ''">file,</if>
+            <if test="fileType != null and fileType != ''">file_type,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="fileName != null and fileName != ''">#{fileName},</if>
+            <if test="fileSize != null">#{fileSize},</if>
+            <if test="file != null and file != ''">#{file},</if>
+            <if test="fileType != null and fileType != ''">#{fileType},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUpfile" parameterType="Upfile">
+        update upfile
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="fileName != null and fileName != ''">file_name = #{fileName},</if>
+            <if test="fileSize != null">file_size = #{fileSize},</if>
+            <if test="file != null and file != ''">file = #{file},</if>
+            <if test="fileType != null and fileType != ''">file_type = #{fileType},</if>
+        </trim>
+        where file_id = #{fileId}
+    </update>
+
+    <delete id="deleteUpfileByFileId" parameterType="Long">
+        delete from upfile where file_id = #{fileId}
+    </delete>
+
+    <delete id="deleteUpfileByFileIds" parameterType="String">
+        delete from upfile where file_id in 
+        <foreach item="fileId" collection="array" open="(" separator="," close=")">
+            #{fileId}
+        </foreach>
+    </delete>
+</mapper>

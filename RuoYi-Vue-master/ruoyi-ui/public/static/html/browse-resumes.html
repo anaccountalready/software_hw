@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Browse Resumes - JobGrids Job Portal HTML Template.</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.svg" />
+    <!-- Place favicon.ico in the root directory -->
+
+    <!-- Web Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- ========================= CSS here ========================= -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/LineIcons.2.0.css" />
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <link rel="stylesheet" href="assets/css/tiny-slider.css" />
+    <link rel="stylesheet" href="assets/css/glightbox.min.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+</head>
+
+<body>
+    <!--[if lte IE 9]>
+      <p class="browserupgrade">
+        You are using an <strong>outdated</strong> browser. Please
+        <a href="https://browsehappy.com/">upgrade your browser</a> to improve
+        your experience and security.
+      </p>
+    <![endif]-->
+
+    <div id="loading-area"></div>
+
+<!-- Start Header Area -->
+<header class="header other-page">
+    <div class="navbar-area">
+      <div class="container">
+
+        <div class="row align-items-center">
+
+          <div class="col-lg-12">
+            <nav class="navbar navbar-expand-lg">
+              <a class="navbar-brand logo" href="index.html">
+                <img class="logo1" src="assets/images/logo/logo.svg" alt="Logo" />
+              </a>
+              <button class="navbar-toggler" type="button" data-toggle="collapse"
+                      data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                      aria-expanded="false" aria-label="Toggle navigation">
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent">
+                <ul id="nav" class="navbar-nav ml-auto">
+                  <li class="nav-item">
+                    <a  href="index.html">主页</a>
+                  </li>
+
+
+
+                    <li class="nav-item">
+                      <a  href="browse-jobs.html">职位搜索</a>
+                    </li>
+
+                    <li class="nav-item"><a class="active" href="#">职位管理 </a>
+                      <ul class="sub-menu">
+                        <li><a  href="post-job.html">发布职位</a></li>
+                        <li><a href="manage-jobs.html">职位查看与编辑</a></li>
+                        <li><a  href="have-manage-resumes.html">已处理申请</a></li>
+                        <li><a  href="manage-resumes.html">待处理申请</a></li>
+                        <li><a class="active"  href="browse-resumes.html">浏览简历</a></li>
+
+                      </ul>
+                    </li>
+
+
+
+                    <li class="nav-item">
+                        <a href="blog-grid-sidebar.html">论坛</a></li>
+                    </li>
+
+                    <li class="nav-item"><a href="contact.html">联系我们 </a> </li>
+
+
+                  <li class="nav-item"><a href="#">其他</a>
+                      <ul class="sub-menu">
+                        <!-- <li><a href="index.html" onclick="logout()">Log Out</a></li> -->
+                        <li><a onclick="checkloginuser()">Personal Info</a></li>
+                        <li><a href="about-us.html" onclick="addtoken()">About Us</a></li>
+                        <li><a href="job-list.html">Job List</a></li>
+                        <li><a href="job-details.html">Job Details</a></li>
+                        <li><a href="resume.html">Resume Page</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="faq.html">Faq</a></li>
+                        <li><a href="pricing.html">Our Pricing</a></li>
+                        <li><a href="404.html">404 Error</a></li>
+                        <li><a href="mail-success.html">Mail Success</a></li>
+                      </ul>
+                    </li>
+
+
+
+                  <li class="nav-item"><a href="#">个人中心</a>
+                    <ul class="sub-menu">
+                    <li><a href="add-resume.html">信息编辑</a></li>
+                    <li><a href="job-alerts.html">消息提醒</a></li>
+                      <li><a href="manage-blog.html">管理博客</a></li>
+                  </ul>
+                    </li>
+                  </ul>
+              </div>
+              <!-- navbar collapse -->
+              <div class="button">
+                <a href="javacript:" data-toggle="modal" data-target="#login" class="login">
+                  zyq</a>
+                <!-- <a href="javacript:" data-toggle="modal" data-target="#signup" class="btn">注册</a> -->
+
+              </div>
+            </nav>
+            <!-- navbar -->
+          </div>
+        </div>
+        <!-- row -->
+      </div>
+      <!-- container -->
+    </div>
+    <!-- navbar area -->
+  </header>
+  <!-- End Header Area -->
+
+
+    <!-- Start Find candicates Area -->
+    <section class="find-job section">
+      <div class="search-job">
+        <div class="container">
+          <div class="search-nner">
+            <div class="row">
+              <div class="col-lg-5 col-md-5 col-xs-12">
+                <input type="text" class="form-control" name="hrid" placeholder="HR ID">
+              </div>
+<!--              <div class="col-lg-5 col-md-5 col-xs-12">-->
+<!--                <input type="text" class="form-control" name="city" placeholder="Location: City, State, Zip">-->
+<!--              </div>-->
+              <div class="col-lg-2 col-md-2 col-xs-12 button">
+                <button type="submit" class="btn btn-common float-right">Filter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="single-head">
+          <div class="row job-list">
+            <div class="col-lg-6 col-12">
+              <!-- Single Job -->
+              <div class="single-job">
+                <div class="job-image">
+                  <img src="assets/images/jobs/img1.png" alt="#">
+                </div>
+                <div class="job-content">
+                  <h4><a href="job-details.html">Software Engineer</a></h4>
+                  <p>We are looking for Enrollment Advisors who are looking to take 30-35 appointments per
+                    week. All leads are pre-scheduled. </p>
+                  <ul>
+                    <li><i class="lni lni-website"></i><a href="#"> winbrans.com</a></li>
+                    <li><i class="lni lni-dollar"></i> $20k - $25k</li>
+                    <li><i class="lni lni-map-marker"></i> New York</li>
+                  </ul>
+                </div>
+                <div class="job-button">
+                  <ul>
+                    <li><a href="job-details.html">Apply</a></li>
+                    <li><span>full time</span></li>
+                  </ul>
+                </div>
+              </div>
+              <!-- End Single Job -->
+              <!-- Single Job -->
+              <div class="single-job">
+                <div class="job-image">
+                  <img src="assets/images/jobs/img2.png" alt="#">
+                </div>
+                <div class="job-content">
+                  <h4><a href="job-details.html">Graphics Design</a></h4>
+                  <p>We are looking for Enrollment Advisors who are looking to take 30-35 appointments per
+                    week. All leads are pre-scheduled. </p>
+                  <ul>
+                    <li><i class="lni lni-website"></i><a href="#"> designhub.com</a></li>
+                    <li><i class="lni lni-dollar"></i> $20k - $25k</li>
+                    <li><i class="lni lni-map-marker"></i> Washington, USA</li>
+                  </ul>
+                </div>
+                <div class="job-button">
+                  <ul>
+                    <li><a href="job-details.html">Apply</a></li>
+                    <li><span>Intern</span></li>
+                  </ul>
+                </div>
+              </div>
+              <!-- End Single Job -->
+              <!-- Single Job -->
+              <div class="single-job">
+                <div class="job-image">
+                  <img src="assets/images/jobs/img3.png" alt="#">
+                </div>
+                <div class="job-content">
+                  <h4><a href="job-details.html">Ui/Ux Design</a></h4>
+                  <p>We are looking for Enrollment Advisors who are looking to take 30-35 appointments per
+                    week. All leads are pre-scheduled. </p>
+                  <ul>
+                    <li><i class="lni lni-website"></i><a href="#"> uddesign.com</a></li>
+                    <li><i class="lni lni-dollar"></i> $20k - $25k</li>
+                    <li><i class="lni lni-map-marker"></i> Cupertino, USA</li>
+                  </ul>
+                </div>
+                <div class="job-button">
+                  <ul>
+                    <li><a href="job-details.html">Apply</a></li>
+                    <li><span>Part Time</span></li>
+                  </ul>
+                </div>
+              </div>
+              <!-- End Single Job -->
+              <!-- Single Job -->
+              <div class="single-job">
+                <div class="job-image">
+                  <img src="assets/images/jobs/img4.png" alt="#">
+                </div>
+                <div class="job-content">
+                  <h4><a href="job-details.html">Web Developer</a></h4>
+                  <p>We are looking for Enrollment Advisors who are looking to take 30-35 appointments per
+                    week. All leads are pre-scheduled. </p>
+                  <ul>
+                    <li><i class="lni lni-website"></i><a href="#"> webinner.com</a></li>
+                    <li><i class="lni lni-dollar"></i> $20k - $25k</li>
+                    <li><i class="lni lni-map-marker"></i> Delaware, USA</li>
+                  </ul>
+                </div>
+                <div class="job-button">
+                  <ul>
+                    <li><a href="job-details.html">Apply</a></li>
+                    <li><span>Intern</span></li>
+                  </ul>
+                </div>
+              </div>
+              <!-- End Single Job -->
+            </div>
+            <div class="col-lg-6 col-12">
+              <!-- Single Job -->
+              <div class="single-job">
+                <div class="job-image">
+                  <img src="assets/images/jobs/img7.png" alt="#">
+                </div>
+                <div class="job-content">
+                  <h4><a href="job-details.html">Digital Marketer</a></h4>
+                  <p>We are looking for Enrollment Advisors who are looking to take 30-35 appointments per
+                    week. All leads are pre-scheduled. </p>
+                  <ul>
+                    <li><i class="lni lni-website"></i><a href="#"> marketers.com</a></li>
+                    <li><i class="lni lni-dollar"></i> $20k - $25k</li>
+                    <li><i class="lni lni-map-marker"></i> New York, USA</li>
+                  </ul>
+                </div>
+                <div class="job-button">
+                  <ul>
+                    <li><a href="job-details.html">Apply</a></li>
+                    <li><span>Part Time</span></li>
+                  </ul>
+                </div>
+              </div>
+              <!-- End Single Job -->
+              <!-- Single Job -->
+              <div class="single-job">
+                <div class="job-image">
+                  <img src="assets/images/jobs/img5.png" alt="#">
+                </div>
+                <div class="job-content">
+                  <h4><a href="job-details.html">Sales Manager</a></h4>
+                  <p>We are looking for Enrollment Advisors who are looking to take 30-35 appointments per
+                    week. All leads are pre-scheduled. </p>
+                  <ul>
+                    <li><i class="lni lni-website"></i><a href="#"> winbrans.com</a></li>
+                    <li><i class="lni lni-dollar"></i> $20k - $25k</li>
+                    <li><i class="lni lni-map-marker"></i> Delaware, USA</li>
+                  </ul>
+                </div>
+                <div class="job-button">
+                  <ul>
+                    <li><a href="job-details.html">Apply</a></li>
+                    <li><span>full time</span></li>
+                  </ul>
+                </div>
+              </div>
+              <!-- End Single Job -->
+              <!-- Single Job -->
+              <div class="single-job">
+                <div class="job-image">
+                  <img src="assets/images/jobs/img6.png" alt="#">
+                </div>
+                <div class="job-content">
+                  <h4><a href="job-details.html">Product Designer</a></h4>
+                  <p>We are looking for Enrollment Advisors who are looking to take 30-35 appointments per
+                    week. All leads are pre-scheduled. </p>
+                  <ul>
+                    <li><i class="lni lni-website"></i><a href="#"> winbrans.com</a></li>
+                    <li><i class="lni lni-dollar"></i> $20k - $25k</li>
+                    <li><i class="lni lni-map-marker"></i> New York, USA</li>
+                  </ul>
+                </div>
+                <div class="job-button">
+                  <ul>
+                    <li><a href="job-details.html">Apply</a></li>
+                    <li><span>full time</span></li>
+                  </ul>
+                </div>
+              </div>
+              <!-- End Single Job -->
+              <!-- Single Job -->
+              <div class="single-job">
+                <div class="job-image">
+                  <img src="assets/images/jobs/img8.png" alt="#">
+                </div>
+                <div class="job-content">
+                  <h4><a href="job-details.html">Android Developer</a></h4>
+                  <p>We are looking for Enrollment Advisors who are looking to take 30-35 appointments per
+                    week. All leads are pre-scheduled. </p>
+                  <ul>
+                    <li><i class="lni lni-website"></i><a href="#"> androidplex.com</a></li>
+                    <li><i class="lni lni-dollar"></i> $20k - $25k</li>
+                    <li><i class="lni lni-map-marker"></i> Cupertino, USA</li>
+                  </ul>
+
+                </div>
+                <div class="job-button">
+                  <ul>
+                    <li><a href="job-details.html">Apply</a></li>
+                    <li><span>Part Time</span></li>
+                  </ul>
+                </div>
+              </div>
+              <!-- End Single Job -->
+            </div>
+          </div>
+          <!-- Pagination -->
+          <div class="row">
+            <div class="col-12">
+              <div class="pagination center">
+                <ul class="pagination-list">
+                  <li><a href="#"><i class="lni lni-arrow-left"></i></a></li>
+                  <li class="active"><a href="#">1</a></li>
+                  <li><a href="#">2</a></li>
+                  <li><a href="#">3</a></li>
+                  <li><a href="#">4</a></li>
+                  <li><a href="#"><i class="lni lni-arrow-right"></i></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <!--/ End Pagination -->
+        </div>
+      </div>
+
+    </section>
+    <!-- /End Find candicates Area -->
+
+    <!-- Login Modal -->
+    <div class="modal fade form-modal" id="login" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog max-width-px-840 position-relative">
+            <button type="button"
+                class="circle-32 btn-reset bg-white pos-abs-tr mt-md-n6 mr-lg-n6 focus-reset z-index-supper"
+                data-dismiss="modal"><i class="lni lni-close"></i></button>
+            <div class="login-modal-main">
+                <div class="row no-gutters">
+                    <div class="col-12">
+                        <div class="row">
+                            <div class="heading">
+                                <h3>Login From Here</h3>
+                                <p>Log in to continue your account <br> and explore new jobs.</p>
+                            </div>
+                            <div class="social-login">
+                                <ul>
+                                    <li><a class="linkedin" href="#"><i class="lni lni-linkedin-original"></i> Log in
+                                            with LinkedIn</a></li>
+                                    <li><a class="google" href="#"><i class="lni lni-google"></i> Log in with
+                                            Google</a></li>
+                                    <li><a class="facebook" href="#"><i class="lni lni-facebook-original"></i> Log in
+                                            with Facebook</a></li>
+                                </ul>
+                            </div>
+                            <div class="or-devider">
+                                <span>Or</span>
+                            </div>
+                            <form action="/">
+                                <div class="form-group">
+                                    <label for="email" class="label">E-mail</label>
+                                    <input type="email" class="form-control" placeholder="example@gmail.com" id="email">
+                                </div>
+                                <div class="form-group">
+                                    <label for="password" class="label">Password</label>
+                                    <div class="position-relative">
+                                        <input type="password" class="form-control" id="password"
+                                            placeholder="Enter password">
+                                    </div>
+                                </div>
+                                <div class="form-group d-flex flex-wrap justify-content-between">
+                                    <!-- Default checkbox -->
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value=""
+                                            id="flexCheckDefault" />
+                                        <label class="form-check-label" for="flexCheckDefault">Remember password</label>
+                                    </div>
+                                    <a href="" class="font-size-3 text-dodger line-height-reset">Forget Password</a>
+                                </div>
+                                <div class="form-group mb-8 button">
+                                    <button class="btn ">Log in
+                                    </button>
+                                </div>
+                                <p class="text-center create-new-account">Don’t have an account? <a href="#">Create a free account</a></p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Login Modal -->
+
+    <!-- Signup Modal -->
+    <div class="modal fade form-modal" id="signup" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog max-width-px-840 position-relative">
+            <button type="button"
+                class="circle-32 btn-reset bg-white pos-abs-tr mt-md-n6 mr-lg-n6 focus-reset z-index-supper"
+                data-dismiss="modal"><i class="lni lni-close"></i></button>
+            <div class="login-modal-main">
+                <div class="row no-gutters">
+                    <div class="col-12">
+                        <div class="row">
+                            <div class="heading">
+                                <h3>Create a free Account <br> Today</h3>
+                                <p>Create your account to continue <br> and explore new jobs.</p>
+                            </div>
+                            <div class="social-login">
+                                <ul>
+                                    <li><a class="linkedin" href="#"><i class="lni lni-linkedin-original"></i> Import from LinkedIn</a></li>
+                                    <li><a class="google" href="#"><i class="lni lni-google"></i> Import from
+                                            Google</a></li>
+                                    <li><a class="facebook" href="#"><i class="lni lni-facebook-original"></i> Import from Facebook</a></li>
+                                </ul>
+                            </div>
+                            <div class="or-devider">
+                                <span>Or</span>
+                            </div>
+                            <form action="/">
+                                <div class="form-group">
+                                    <label for="email" class="label">E-mail</label>
+                                    <input type="email" class="form-control" placeholder="example@gmail.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="password" class="label">Password</label>
+                                    <div class="position-relative">
+                                        <input type="password" class="form-control"
+                                            placeholder="Enter password">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="password" class="label">Confirm Password</label>
+                                    <div class="position-relative">
+                                        <input type="password" class="form-control"
+                                            placeholder="Enter password">
+                                    </div>
+                                </div>
+                                <div class="form-group d-flex flex-wrap justify-content-between">
+                                    <!-- Default checkbox -->
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="">
+                                        <label class="form-check-label" for="flexCheckDefault">Agree to the <a
+                                                href="#">Terms & Conditions</a></label>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-8 button">
+                                    <button class="btn ">Sign Up
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Signup Modal -->
+
+                        <!-- Start Footer Area -->
+<footer class="footer">
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="inner">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="left">
+                                <p><a target="_blank" >软件工程大作业</a></p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="right">
+                                <ul>
+                                    <li><a href="privacy-policy.html">用户手册</a></li>
+                                    <li><a href="#">项目文档</a></li>
+                                    <li><a href="https://gitee.com/Yuan-Wi/software-engineering-team/tree/master/">gitee</a></li>
+                                    <li><a href="contact.html">联系我们</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Footer Middle -->
+    </footer>
+    <!--/ End Footer Area -->
+
+    <!-- ========================= scroll-top ========================= -->
+    <a href="#" class="scroll-top btn-hover">
+        <i class="lni lni-chevron-up"></i>
+    </a>
+
+    <!-- ========================= JS here ========================= -->
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/tiny-slider.js"></script>
+    <script src="assets/js/glightbox.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="https://unpkg.zhimg.com/jquery@3.4.1/dist/jquery.min.js"></script>
+    <script>
+      //btn-common 按钮点击时查询接口/system/job/list 获取数据并渲染到页面
+      $('.btn-common').click(function () {
+        var data = {
+          hrId: $('[name=hrid]').val(),
+          //jobWorkaddr: $('[name=cityName]').val()
+        };
+        $.ajax({
+          url: '/system/job_seeker_relation/listByhrid',
+          type: 'get',
+          data: data,
+          dataType: 'json',
+          headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          success: function (res) {
+            console.log(res)
+            var html = ''
+            res.rows.forEach(function (item) {
+              html += `
+                      <div class="single-job">
+                            <div class="job-image">
+                                <img src="assets/images/jobs/img1.png" alt="#">
+                            </div>
+                            <div class="job-content">
+                                <h4><a href="job-details.html?jobId=${item.seekerName}">${item.seekerGender}</a></h4>
+                                <p>${item.seekerExpjobtype} </p>
+                                <ul>
+                                    <li><i class="lni lni-website"></i><a href="#"></a></li>
+                                    <li><i class="lni lni-dollar"></i> ${item.seekerExpsal}</li>
+                                    <li><i class="lni lni-map-marker"></i> ${item.seekerExpworkloc}</li>
+                                </ul>
+                            </div>
+                            <div class="job-button">
+                                <ul>
+                                    <li><a href="job-details.html?jobId=${item.seekerId}">Detail</a></li>
+<!--                                    <li><span>full time</span></li>-->
+                                </ul>
+                            </div>
+                        </div>
+                    `
+            })
+            $('.job-list').html(html)
+          }
+        })
+      })
+
+
+    </script>
+</body>
+
+</html>

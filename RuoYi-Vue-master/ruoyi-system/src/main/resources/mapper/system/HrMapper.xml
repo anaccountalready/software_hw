@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.HrMapper">
+    
+    <resultMap type="Hr" id="HrResult">
+        <result property="hrId"    column="HR_id"    />
+        <result property="hrTel"    column="HR_tel"    />
+        <result property="hrPwd"    column="HR_pwd"    />
+        <result property="hrName"    column="HR_name"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="hrPos"    column="HR_Pos"    />
+    </resultMap>
+
+    <sql id="selectHrVo">
+        select HR_id, HR_tel, HR_pwd, HR_name, company_id, HR_Pos from hr
+    </sql>
+
+    <select id="selectHrList" parameterType="Hr" resultMap="HrResult">
+        <include refid="selectHrVo"/>
+        <where>  
+            <if test="hrTel != null  and hrTel != ''"> and HR_tel = #{hrTel}</if>
+            <if test="hrPwd != null  and hrPwd != ''"> and HR_pwd = #{hrPwd}</if>
+            <if test="hrName != null  and hrName != ''"> and HR_name like concat('%', #{hrName}, '%')</if>
+            <if test="companyId != null "> and company_id = #{companyId}</if>
+            <if test="hrPos != null  and hrPos != ''"> and HR_Pos = #{hrPos}</if>
+        </where>
+    </select>
+    <select id="selectHrByHrphone" parameterType="String" resultMap="HrResult">
+        <include refid="selectHrVo"/>
+        where HR_tel = #{hrTel}
+    </select>
+
+    <select id="selectHrByHrId" parameterType="Long" resultMap="HrResult">
+        <include refid="selectHrVo"/>
+        where HR_id = #{hrId}
+    </select>
+        
+    <insert id="insertHr" parameterType="Hr">
+        insert into hr
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+                HR_id,
+            <if test="hrTel != null and hrTel != ''">HR_tel,</if>
+            <if test="hrPwd != null and hrPwd != ''">HR_pwd,</if>
+            <if test="hrName != null and hrName != ''">HR_name,</if>
+            <if test="companyId != null">company_id,</if>
+            <if test="hrPos != null and hrPos != ''">HR_Pos,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <!--得到最大id+1作为新的id键-->
+            (select MAX(HR_id)+1 from hr temhr),
+            <if test="hrTel != null and hrTel != ''">#{hrTel},</if>
+            <if test="hrPwd != null and hrPwd != ''">#{hrPwd},</if>
+            <if test="hrName != null and hrName != ''">#{hrName},</if>
+            <if test="companyId != null">#{companyId},</if>
+            <if test="hrPos != null and hrPos != ''">#{hrPos},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHr" parameterType="Hr">
+        update hr
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="hrTel != null and hrTel != ''">HR_tel = #{hrTel},</if>
+            <if test="hrPwd != null and hrPwd != ''">HR_pwd = #{hrPwd},</if>
+            <if test="hrName != null and hrName != ''">HR_name = #{hrName},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
+            <if test="hrPos != null and hrPos != ''">HR_Pos = #{hrPos},</if>
+        </trim>
+        where HR_id = #{hrId}
+    </update>
+
+    <delete id="deleteHrByHrId" parameterType="Long">
+        delete from hr where HR_id = #{hrId}
+    </delete>
+
+    <delete id="deleteHrByHrIds" parameterType="String">
+        delete from hr where HR_id in 
+        <foreach item="hrId" collection="array" open="(" separator="," close=")">
+            #{hrId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.CvMapper">
+    
+    <resultMap type="Cv" id="CvResult">
+        <result property="jobId"    column="job_id"    />
+        <result property="seekerId"    column="seeker_id"    />
+        <result property="seekerPdf"    column="seeker_pdf"    />
+        <result property="cvResult"    column="CV_result"    />
+    </resultMap>
+
+    <sql id="selectCvVo">
+        select job_id, seeker_id, seeker_pdf, CV_result from cv
+    </sql>
+
+    <select id="selectCvList" parameterType="Cv" resultMap="CvResult">
+        <include refid="selectCvVo"/>
+        <where>  
+            <if test="seekerId != null "> and seeker_id = #{seekerId}</if>
+            <if test="seekerPdf != null  and seekerPdf != ''"> and seeker_pdf = #{seekerPdf}</if>
+            <if test="cvResult != null  and cvResult != ''"> and CV_result = #{cvResult}</if>
+        </where>
+    </select>
+    
+    <select id="selectCvByJobId" parameterType="Long" resultMap="CvResult">
+        <include refid="selectCvVo"/>
+        where job_id = #{jobId}
+    </select>
+        
+    <insert id="insertCv" parameterType="Cv">
+        insert into cv
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="jobId != null">job_id,</if>
+            <if test="seekerId != null">seeker_id,</if>
+            <if test="seekerPdf != null">seeker_pdf,</if>
+            <if test="cvResult != null">CV_result,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="jobId != null">#{jobId},</if>
+            <if test="seekerId != null">#{seekerId},</if>
+            <if test="seekerPdf != null">#{seekerPdf},</if>
+            <if test="cvResult != null">#{cvResult},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCv" parameterType="Cv">
+        update cv
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="seekerId != null">seeker_id = #{seekerId},</if>
+            <if test="seekerPdf != null">seeker_pdf = #{seekerPdf},</if>
+            <if test="cvResult != null">CV_result = #{cvResult},</if>
+        </trim>
+        where job_id = #{jobId}
+    </update>
+
+    <delete id="deleteCvByJobId" parameterType="Long">
+        delete from cv where job_id = #{jobId}
+    </delete>
+
+    <delete id="deleteCvByJobIds" parameterType="String">
+        delete from cv where job_id in 
+        <foreach item="jobId" collection="array" open="(" separator="," close=")">
+            #{jobId}
+        </foreach>
+    </delete>
+</mapper>

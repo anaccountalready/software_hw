@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SeekerMapper">
+    
+    <resultMap type="Seeker" id="SeekerResult">
+        <result property="seekerId"    column="seeker_id"    />
+        <result property="seekerTel"    column="seeker_tel"    />
+        <result property="seekerPwd"    column="seeker_pwd"    />
+        <result property="seekerName"    column="seeker_name"    />
+        <result property="seekerEmail"    column="seeker_email"    />
+        <result property="seekerGender"    column="seeker_Gender"    />
+        <result property="seekerDob"    column="seeker_DOB"    />
+        <result property="seekerIsfreshman"    column="seeker_isfreshman"    />
+        <result property="seekerEdulvl"    column="seeker_EduLvl"    />
+        <result property="seekerStudyper"    column="seeker_StudyPer"    />
+        <result property="seekerSchname"    column="seeker_SchName"    />
+        <result property="seekerMaj"    column="seeker_Maj"    />
+        <result property="seekerCity"    column="seeker_City"    />
+        <result property="seekerExpjobtype"    column="seeker_ExpJobType"    />
+        <result property="seekerExppos"    column="seeker_ExpPos"    />
+        <result property="seekerExpworkloc"    column="seeker_ExpWorkLoc"    />
+        <result property="seekerExpind"    column="seeker_ExpInd"    />
+        <result property="seekerExpsal"    column="seeker_ExpSal"    />
+        <result property="seekerAdv"    column="seeker_adv"    />
+    </resultMap>
+
+    <sql id="selectSeekerVo">
+        select seeker_id, seeker_tel, seeker_pwd, seeker_name, seeker_email, seeker_Gender, seeker_DOB, seeker_isfreshman, seeker_EduLvl, seeker_StudyPer, seeker_SchName, seeker_Maj, seeker_City, seeker_ExpJobType, seeker_ExpPos, seeker_ExpWorkLoc, seeker_ExpInd, seeker_ExpSal, seeker_adv from seeker
+    </sql>
+
+    <select id="selectSeekerList" parameterType="Seeker" resultMap="SeekerResult">
+        <include refid="selectSeekerVo"/>
+        <where>  
+            <if test="seekerTel != null  and seekerTel != ''"> and seeker_tel = #{seekerTel}</if>
+            <if test="seekerPwd != null  and seekerPwd != ''"> and seeker_pwd = #{seekerPwd}</if>
+            <if test="seekerName != null  and seekerName != ''"> and seeker_name like concat('%', #{seekerName}, '%')</if>
+            <if test="seekerEmail != null  and seekerEmail != ''"> and seeker_email = #{seekerEmail}</if>
+            <if test="seekerGender != null  and seekerGender != ''"> and seeker_Gender = #{seekerGender}</if>
+            <if test="seekerDob != null "> and seeker_DOB = #{seekerDob}</if>
+            <if test="seekerIsfreshman != null  and seekerIsfreshman != ''"> and seeker_isfreshman = #{seekerIsfreshman}</if>
+            <if test="seekerEdulvl != null  and seekerEdulvl != ''"> and seeker_EduLvl = #{seekerEdulvl}</if>
+            <if test="seekerStudyper != null  and seekerStudyper != ''"> and seeker_StudyPer = #{seekerStudyper}</if>
+            <if test="seekerSchname != null  and seekerSchname != ''"> and seeker_SchName like concat('%', #{seekerSchname}, '%')</if>
+            <if test="seekerMaj != null  and seekerMaj != ''"> and seeker_Maj = #{seekerMaj}</if>
+            <if test="seekerCity != null  and seekerCity != ''"> and seeker_City = #{seekerCity}</if>
+            <if test="seekerExpjobtype != null  and seekerExpjobtype != ''"> and seeker_ExpJobType = #{seekerExpjobtype}</if>
+            <if test="seekerExppos != null  and seekerExppos != ''"> and seeker_ExpPos = #{seekerExppos}</if>
+            <if test="seekerExpworkloc != null  and seekerExpworkloc != ''"> and seeker_ExpWorkLoc = #{seekerExpworkloc}</if>
+            <if test="seekerExpind != null  and seekerExpind != ''"> and seeker_ExpInd = #{seekerExpind}</if>
+            <if test="seekerExpsal != null  and seekerExpsal != ''"> and seeker_ExpSal = #{seekerExpsal}</if>
+            <if test="seekerAdv != null  and seekerAdv != ''"> and seeker_adv like concat('%', #{seekerAdv}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectSeekerBySeekerId" parameterType="Long" resultMap="SeekerResult">
+        <include refid="selectSeekerVo"/>
+        where seeker_id = #{seekerId}
+    </select>
+    <select id="selectSeekerBySeekerTel" parameterType="String" resultMap="SeekerResult">
+        <include refid="selectSeekerVo"/>
+        where seeker_tel = #{seekerTel}
+    </select>
+    <insert id="insertSeeker" parameterType="Seeker">
+        insert into seeker
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            seeker_id,
+            <if test="seekerTel != null and seekerTel != ''">seeker_tel,</if>
+            <if test="seekerPwd != null and seekerPwd != ''">seeker_pwd,</if>
+            <if test="seekerName != null and seekerName != ''">seeker_name,</if>
+            <if test="seekerEmail != null and seekerEmail != ''">seeker_email,</if>
+            <if test="seekerGender != null and seekerGender != ''">seeker_Gender,</if>
+            <if test="seekerDob != null">seeker_DOB,</if>
+            <if test="seekerIsfreshman != null and seekerIsfreshman != ''">seeker_isfreshman,</if>
+            <if test="seekerEdulvl != null">seeker_EduLvl,</if>
+            <if test="seekerStudyper != null">seeker_StudyPer,</if>
+            <if test="seekerSchname != null">seeker_SchName,</if>
+            <if test="seekerMaj != null">seeker_Maj,</if>
+            <if test="seekerCity != null">seeker_City,</if>
+            <if test="seekerExpjobtype != null">seeker_ExpJobType,</if>
+            <if test="seekerExppos != null">seeker_ExpPos,</if>
+            <if test="seekerExpworkloc != null">seeker_ExpWorkLoc,</if>
+            <if test="seekerExpind != null">seeker_ExpInd,</if>
+            <if test="seekerExpsal != null">seeker_ExpSal,</if>
+            <if test="seekerAdv != null">seeker_adv,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <!--得到最大id+1作为新的id键-->
+            (select MAX(seeker_id)+1 from seeker temseeker),
+            <if test="seekerTel != null and seekerTel != ''">#{seekerTel},</if>
+            <if test="seekerPwd != null and seekerPwd != ''">#{seekerPwd},</if>
+            <if test="seekerName != null and seekerName != ''">#{seekerName},</if>
+            <if test="seekerEmail != null and seekerEmail != ''">#{seekerEmail},</if>
+            <if test="seekerGender != null and seekerGender != ''">#{seekerGender},</if>
+            <if test="seekerDob != null">#{seekerDob},</if>
+            <if test="seekerIsfreshman != null and seekerIsfreshman != ''">#{seekerIsfreshman},</if>
+            <if test="seekerEdulvl != null">#{seekerEdulvl},</if>
+            <if test="seekerStudyper != null">#{seekerStudyper},</if>
+            <if test="seekerSchname != null">#{seekerSchname},</if>
+            <if test="seekerMaj != null">#{seekerMaj},</if>
+            <if test="seekerCity != null">#{seekerCity},</if>
+            <if test="seekerExpjobtype != null">#{seekerExpjobtype},</if>
+            <if test="seekerExppos != null">#{seekerExppos},</if>
+            <if test="seekerExpworkloc != null">#{seekerExpworkloc},</if>
+            <if test="seekerExpind != null">#{seekerExpind},</if>
+            <if test="seekerExpsal != null">#{seekerExpsal},</if>
+            <if test="seekerAdv != null">#{seekerAdv},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSeeker" parameterType="Seeker">
+        update seeker
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="seekerTel != null and seekerTel != ''">seeker_tel = #{seekerTel},</if>
+            <if test="seekerPwd != null and seekerPwd != ''">seeker_pwd = #{seekerPwd},</if>
+            <if test="seekerName != null and seekerName != ''">seeker_name = #{seekerName},</if>
+            <if test="seekerEmail != null and seekerEmail != ''">seeker_email = #{seekerEmail},</if>
+            <if test="seekerGender != null and seekerGender != ''">seeker_Gender = #{seekerGender},</if>
+            <if test="seekerDob != null">seeker_DOB = #{seekerDob},</if>
+            <if test="seekerIsfreshman != null and seekerIsfreshman != ''">seeker_isfreshman = #{seekerIsfreshman},</if>
+            <if test="seekerEdulvl != null">seeker_EduLvl = #{seekerEdulvl},</if>
+            <if test="seekerStudyper != null">seeker_StudyPer = #{seekerStudyper},</if>
+            <if test="seekerSchname != null">seeker_SchName = #{seekerSchname},</if>
+            <if test="seekerMaj != null">seeker_Maj = #{seekerMaj},</if>
+            <if test="seekerCity != null">seeker_City = #{seekerCity},</if>
+            <if test="seekerExpjobtype != null">seeker_ExpJobType = #{seekerExpjobtype},</if>
+            <if test="seekerExppos != null">seeker_ExpPos = #{seekerExppos},</if>
+            <if test="seekerExpworkloc != null">seeker_ExpWorkLoc = #{seekerExpworkloc},</if>
+            <if test="seekerExpind != null">seeker_ExpInd = #{seekerExpind},</if>
+            <if test="seekerExpsal != null">seeker_ExpSal = #{seekerExpsal},</if>
+            <if test="seekerAdv != null">seeker_adv = #{seekerAdv},</if>
+        </trim>
+        where seeker_id = #{seekerId}
+    </update>
+
+    <delete id="deleteSeekerBySeekerId" parameterType="Long">
+        delete from seeker where seeker_id = #{seekerId}
+    </delete>
+
+    <delete id="deleteSeekerBySeekerIds" parameterType="String">
+        delete from seeker where seeker_id in 
+        <foreach item="seekerId" collection="array" open="(" separator="," close=")">
+            #{seekerId}
+        </foreach>
+    </delete>
+</mapper>

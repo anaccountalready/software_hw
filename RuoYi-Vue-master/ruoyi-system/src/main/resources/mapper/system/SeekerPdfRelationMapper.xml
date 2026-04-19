@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SeekerPdfRelationMapper">
+
+    <resultMap type="SeekerPdfRelation" id="SeekerPdfRelationResult">
+        <result property="seekerId"    column="seeker_id"    />
+        <result property="pdfId"    column="pdf_id"    />
+    </resultMap>
+
+    <sql id="selectSeekerPdfRelationVo">
+        select seeker_id, pdf_id from seeker_pdf_relation
+    </sql>
+
+    <select id="selectSeekerPdfRelationList" parameterType="SeekerPdfRelation" resultMap="SeekerPdfRelationResult">
+        <include refid="selectSeekerPdfRelationVo"/>
+        <where>
+            <if test="seekerId != null "> and seeker_id = #{seekerId}</if>
+            <if test="pdfId != null "> and pdf_id = #{pdfId}</if>
+        </where>
+    </select>
+
+    <select id="selectSeekerPdfRelationBySeekerId" parameterType="Long" resultMap="SeekerPdfRelationResult">
+        <include refid="selectSeekerPdfRelationVo"/>
+        where seeker_id = #{seekerId}
+    </select>
+
+    <insert id="insertSeekerPdfRelation" parameterType="SeekerPdfRelation">
+        insert into seeker_pdf_relation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="seekerId != null">seeker_id,</if>
+            <if test="pdfId != null">pdf_id,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="seekerId != null">#{seekerId},</if>
+            <if test="pdfId != null">#{pdfId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSeekerPdfRelation" parameterType="SeekerPdfRelation">
+        update seeker_pdf_relation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="pdfId != null">pdf_id = #{pdfId},</if>
+        </trim>
+        where seeker_id = #{seekerId}
+    </update>
+
+    <delete id="deleteSeekerPdfRelationBySeekerId" parameterType="Long">
+        delete from seeker_pdf_relation where seeker_id = #{seekerId}
+    </delete>
+
+    <delete id="deleteSeekerPdfRelationBySeekerIds" parameterType="String">
+        delete from seeker_pdf_relation where seeker_id in
+        <foreach item="seekerId" collection="array" open="(" separator="," close=")">
+            #{seekerId}
+        </foreach>
+    </delete>
+</mapper>

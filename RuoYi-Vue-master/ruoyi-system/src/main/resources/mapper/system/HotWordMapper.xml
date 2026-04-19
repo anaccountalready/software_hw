@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.HotWordMapper">
+    
+    <resultMap type="HotWord" id="HotWordResult">
+        <result property="hotId"    column="hot_id"    />
+        <result property="word"    column="word"    />
+        <result property="num"    column="num"    />
+    </resultMap>
+
+    <sql id="selectHotWordVo">
+        select hot_id, word, num from hot_word
+    </sql>
+
+    <select id="selectHotWordList" parameterType="HotWord" resultMap="HotWordResult">
+        <include refid="selectHotWordVo"/>
+        <where>  
+            <if test="word != null  and word != ''"> and word = #{word} </if>
+            <if test="num != null "> and num = #{num}</if>
+        </where>
+    </select>
+    
+    <select id="selectHotWordByHotId" parameterType="Long" resultMap="HotWordResult">
+        <include refid="selectHotWordVo"/>
+        where hot_id = #{hotId}
+    </select>
+        
+    <insert id="insertHotWord" parameterType="HotWord" useGeneratedKeys="true" keyProperty="hotId">
+        insert into hot_word
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="word != null">word,</if>
+            <if test="num != null">num,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="word != null">#{word},</if>
+            <if test="num != null">#{num},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHotWord" parameterType="HotWord">
+        update hot_word
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="word != null">word = #{word},</if>
+            <if test="num != null">num = #{num},</if>
+        </trim>
+        where hot_id = #{hotId}
+    </update>
+
+    <delete id="deleteHotWordByHotId" parameterType="Long">
+        delete from hot_word where hot_id = #{hotId}
+    </delete>
+
+    <delete id="deleteHotWordByHotIds" parameterType="String">
+        delete from hot_word where hot_id in 
+        <foreach item="hotId" collection="array" open="(" separator="," close=")">
+            #{hotId}
+        </foreach>
+    </delete>
+
+    <select id="selectTopHotWords" parameterType="int" resultMap="HotWordResult">
+    <include refid="selectHotWordVo"/>
+    order by num desc
+    limit #{limit}
+    </select>
+
+
+</mapper>

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.JobMapper">
+    
+    <resultMap type="Job" id="JobResult">
+        <result property="jobId"    column="job_id"    />
+        <result property="hrId"    column="HR_id"    />
+        <result property="jobName"    column="job_name"    />
+        <result property="jobKind"    column="job_kind"    />
+        <result property="jobWorkaddr"    column="job_WorkAddr"    />
+        <result property="jobSalrange"    column="job_SalRange"    />
+        <result property="jobWorkexp"    column="job_WorkExp"    />
+        <result property="jobEdureq"    column="job_EduReq"    />
+        <result property="jobDesc"    column="job_Desc"    />
+        <result property="jobPoststat"    column="job_PostStat"    />
+        <result property="jobRecruitstat"    column="job_RecruitStat"    />
+        <result property="jobInfoupdatetime"    column="job_InfoUpdateTime"    />
+    </resultMap>
+
+    <sql id="selectJobVo">
+        select job_id, HR_id, job_name, job_kind, job_WorkAddr, job_SalRange, job_WorkExp, job_EduReq, job_Desc, job_PostStat, job_RecruitStat, job_InfoUpdateTime from job
+    </sql>
+
+    <select id="selectJobList" parameterType="Job" resultMap="JobResult">
+        <include refid="selectJobVo"/>
+        <where>  
+            <if test="hrId != null "> and HR_id = #{hrId}</if>
+            <if test="jobName != null  and jobName != ''"> and job_name like concat('%', #{jobName}, '%')</if>
+            <if test="jobKind != null  and jobKind != ''"> and job_kind like concat('%', #{jobKind}, '%')</if>
+            <if test="jobWorkaddr != null  and jobWorkaddr != ''"> and job_WorkAddr like concat('%', #{jobWorkaddr}, '%')</if>
+
+        <if test="jobWorkexp != null and jobWorkexp != ''">
+            <choose>
+                <when test="jobWorkexp == '应届生' or jobWorkexp == '实习生'">
+                    AND job_WorkExp = #{jobWorkexp}
+                </when>
+                <when test="jobWorkexp == '1年以内'">
+                    AND (job_WorkExp like '1年以内' or (job_WorkExp like '%年以上' AND CAST(REPLACE(job_WorkExp, '年以上', '') AS UNSIGNED) &lt;= 1))
+                </when>
+                <when test="jobWorkexp == '1-3年'">
+                    AND (
+                        job_WorkExp = #{jobWorkexp}
+                        OR (job_WorkExp like '%年以上' AND CAST(REPLACE(job_WorkExp, '年以上', '') AS UNSIGNED) &lt;= 3)
+                        OR (job_WorkExp like '%-%年' AND CAST(SUBSTRING_INDEX(job_WorkExp, '-', 1) AS UNSIGNED) &lt;= 3)
+                    )
+                </when>
+                <when test="jobWorkexp == '3-5年'">
+                    AND (
+                        job_WorkExp = #{jobWorkexp}
+                        OR (job_WorkExp like '%年以上' AND CAST(REPLACE(job_WorkExp, '年以上', '') AS UNSIGNED) &lt;= 5)
+                        OR (job_WorkExp like '%-%年' AND CAST(SUBSTRING_INDEX(job_WorkExp, '-', 1) AS UNSIGNED) &lt;= 5)
+                    )
+                </when>
+                <when test="jobWorkexp == '5-10年'">
+                    AND (
+                        job_WorkExp = #{jobWorkexp}
+                        OR (job_WorkExp like '%年以上' AND CAST(REPLACE(job_WorkExp, '年以上', '') AS UNSIGNED) &lt;= 10)
+                        OR (job_WorkExp like '%-%年' AND CAST(SUBSTRING_INDEX(job_WorkExp, '-', 1) AS UNSIGNED) &lt;= 10)
+                    )
+                </when>
+                <when test="jobWorkexp == '10年以上'">
+                    AND (job_WorkExp like '%年以上' OR (job_WorkExp like '%-%年' AND CAST(SUBSTRING_INDEX(job_WorkExp, '-', 1) AS UNSIGNED) &lt;= 1000))
+                </when>
+                <otherwise>
+                    <!-- 默认处理 -->
+                </otherwise>
+            </choose>
+        </if>
+      
+            <if test="jobSalrange != null and jobSalrange != ''">
+                <!-- 提取薪资范围的第一个数字，并与 jobSalrange 进行比较 -->
+                <![CDATA[
+                AND CAST(SUBSTRING_INDEX(job_SalRange, '-', 1) AS DECIMAL) >= CAST(SUBSTRING_INDEX(#{jobSalrange}, '-', 1) AS DECIMAL)
+                ]]>
+            </if>            
+            <if test="jobEdureq != null  and jobEdureq != ''"> and job_EduReq = #{jobEdureq}</if>
+            <if test="jobDesc != null  and jobDesc != ''"> and job_Desc like concat('%', #{jobDesc}, '%')</if>
+            <if test="jobPoststat != null  and jobPoststat != ''"> and job_PostStat = #{jobPoststat}</if>
+            <if test="jobRecruitstat != null  and jobRecruitstat != ''"> and job_RecruitStat = #{jobRecruitstat}</if>
+            <!-- <if test="jobInfoupdatetime != null  and jobInfoupdatetime != ''"> and job_InfoUpdateTime = #{jobInfoupdatetime}</if> -->
+                <if test="jobInfoupdatetime != null  and jobInfoupdatetime != ''">
+            <choose>
+                <when test="jobInfoupdatetime == '一天以内'">
+                    and job_InfoUpdateTime &gt;= DATE_SUB(NOW(), INTERVAL 1 DAY)
+                </when>
+                <when test="jobInfoupdatetime == '三天以内'">
+                    and job_InfoUpdateTime &gt;= DATE_SUB(NOW(), INTERVAL 3 DAY)
+                </when>
+                <when test="jobInfoupdatetime == '一周以内'">
+                    and job_InfoUpdateTime &gt;= DATE_SUB(NOW(), INTERVAL 1 WEEK)
+                </when>
+                <when test="jobInfoupdatetime == '一个月以内'">
+                    and job_InfoUpdateTime &gt;= DATE_SUB(NOW(), INTERVAL 1 MONTH)
+                </when>
+                <when test="jobInfoupdatetime == '一年以内'">
+                    and job_InfoUpdateTime &gt;= DATE_SUB(NOW(), INTERVAL 1 YEAR)
+                </when>
+                <!-- 可以根据需要添加更多的时间条件处理 -->
+                <otherwise>
+                    <!-- 默认处理 -->
+                </otherwise>
+            </choose>
+        </if>
+        </where>
+    </select>
+    
+    <select id="selectJobByJobId" parameterType="Long" resultMap="JobResult">
+        <include refid="selectJobVo"/>
+        where job_id = #{jobId}
+    </select>
+        
+    <select id="selectAllJobs" resultMap="JobResult">
+        SELECT * FROM job
+    </select>
+
+    <insert id="insertJob" parameterType="Job">
+        insert into job
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            job_id,
+            <if test="hrId != null">HR_id,</if>
+            <if test="jobName != null">job_name,</if>
+            <if test="jobKind != null">job_kind,</if>
+            <if test="jobWorkaddr != null">job_WorkAddr,</if>
+            <if test="jobSalrange != null">job_SalRange,</if>
+            <if test="jobWorkexp != null">job_WorkExp,</if>
+            <if test="jobEdureq != null">job_EduReq,</if>
+            <if test="jobDesc != null">job_Desc,</if>
+            <if test="jobPoststat != null">job_PostStat,</if>
+            <if test="jobRecruitstat != null">job_RecruitStat,</if>
+            <if test="jobInfoupdatetime != null">job_InfoUpdateTime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            (select MAX(job_id)+1 from job temjob),
+            <if test="hrId != null">#{hrId},</if>
+            <if test="jobName != null">#{jobName},</if>
+            <if test="jobKind != null">#{jobKind},</if>
+            <if test="jobWorkaddr != null">#{jobWorkaddr},</if>
+            <if test="jobSalrange != null">#{jobSalrange},</if>
+            <if test="jobWorkexp != null">#{jobWorkexp},</if>
+            <if test="jobEdureq != null">#{jobEdureq},</if>
+            <if test="jobDesc != null">#{jobDesc},</if>
+            <if test="jobPoststat != null">#{jobPoststat},</if>
+            <if test="jobRecruitstat != null">#{jobRecruitstat},</if>
+            <if test="jobInfoupdatetime != null">#{jobInfoupdatetime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateJob" parameterType="Job">
+        update job
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="hrId != null">HR_id = #{hrId},</if>
+            <if test="jobName != null">job_name = #{jobName},</if>
+            <if test="jobKind != null">job_kind = #{jobKind},</if>
+            <if test="jobWorkaddr != null">job_WorkAddr = #{jobWorkaddr},</if>
+            <if test="jobSalrange != null">job_SalRange = #{jobSalrange},</if>
+            <if test="jobWorkexp != null">job_WorkExp = #{jobWorkexp},</if>
+            <if test="jobEdureq != null">job_EduReq = #{jobEdureq},</if>
+            <if test="jobDesc != null">job_Desc = #{jobDesc},</if>
+            <if test="jobPoststat != null">job_PostStat = #{jobPoststat},</if>
+            <if test="jobRecruitstat != null">job_RecruitStat = #{jobRecruitstat},</if>
+            <if test="jobInfoupdatetime != null">job_InfoUpdateTime = #{jobInfoupdatetime},</if>
+        </trim>
+        where job_id = #{jobId}
+    </update>
+
+    <delete id="deleteJobByJobId" parameterType="Long">
+        delete from job where job_id = #{jobId}
+    </delete>
+
+    <delete id="deleteJobByJobIds" parameterType="String">
+        delete from job where job_id in 
+        <foreach item="jobId" collection="array" open="(" separator="," close=")">
+            #{jobId}
+        </foreach>
+    </delete>
+</mapper>

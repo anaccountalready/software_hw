@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.UpdateCompanyMapper">
+    
+    <resultMap type="UpdateCompany" id="UpdateCompanyResult">
+        <result property="updateId"    column="update_id"    />
+        <result property="hrId"    column="hr_id"    />
+        <result property="companyId"    column="company_id"    />
+        <result property="companyName"    column="company_name"    />
+        <result property="companyUscc"    column="company_USCC"    />
+        <result property="companyBrn"    column="company_BRN"    />
+        <result property="companyOpstatus"    column="company_OpStatus"    />
+        <result property="companyComptype"    column="company_CompType"    />
+        <result property="companyBusscope"    column="company_BusScope"    />
+        <result property="companyIndsector"    column="company_IndSector"    />
+        <result property="companyLegalrep"    column="company_LegalRep"    />
+        <result property="companyRegcap"    column="company_RegCap"    />
+        <result property="companyEstdate"    column="company_EstDate"    />
+        <result property="companyOpperiod"    column="company_OpPeriod"    />
+        <result property="companyRegauth"    column="company_RegAuth"    />
+        <result property="companyRegaddr"    column="company_RegAddr"    />
+    </resultMap>
+
+    <sql id="selectUpdateCompanyVo">
+        select update_id, hr_id, company_id, company_name, company_USCC, company_BRN, company_OpStatus, company_CompType, company_BusScope, company_IndSector, company_LegalRep, company_RegCap, company_EstDate, company_OpPeriod, company_RegAuth, company_RegAddr from update_company
+    </sql>
+
+    <select id="selectUpdateCompanyList" parameterType="UpdateCompany" resultMap="UpdateCompanyResult">
+        <include refid="selectUpdateCompanyVo"/>
+        <where>  
+            <if test="hrId != null "> and hr_id = #{hrId}</if>
+            <if test="companyId != null "> and company_id = #{companyId}</if>
+            <if test="companyName != null  and companyName != ''"> and company_name like concat('%', #{companyName}, '%')</if>
+            <if test="companyUscc != null  and companyUscc != ''"> and company_USCC = #{companyUscc}</if>
+            <if test="companyBrn != null  and companyBrn != ''"> and company_BRN = #{companyBrn}</if>
+            <if test="companyOpstatus != null  and companyOpstatus != ''"> and company_OpStatus = #{companyOpstatus}</if>
+            <if test="companyComptype != null  and companyComptype != ''"> and company_CompType = #{companyComptype}</if>
+            <if test="companyBusscope != null  and companyBusscope != ''"> and company_BusScope = #{companyBusscope}</if>
+            <if test="companyIndsector != null  and companyIndsector != ''"> and company_IndSector = #{companyIndsector}</if>
+            <if test="companyLegalrep != null  and companyLegalrep != ''"> and company_LegalRep = #{companyLegalrep}</if>
+            <if test="companyRegcap != null  and companyRegcap != ''"> and company_RegCap = #{companyRegcap}</if>
+            <if test="companyEstdate != null  and companyEstdate != ''"> and company_EstDate = #{companyEstdate}</if>
+            <if test="companyOpperiod != null  and companyOpperiod != ''"> and company_OpPeriod = #{companyOpperiod}</if>
+            <if test="companyRegauth != null  and companyRegauth != ''"> and company_RegAuth = #{companyRegauth}</if>
+            <if test="companyRegaddr != null  and companyRegaddr != ''"> and company_RegAddr = #{companyRegaddr}</if>
+        </where>
+    </select>
+    
+    <select id="selectUpdateCompanyByUpdateId" parameterType="Long" resultMap="UpdateCompanyResult">
+        <include refid="selectUpdateCompanyVo"/>
+        where update_id = #{updateId}
+    </select>
+        
+    <insert id="insertUpdateCompany" parameterType="UpdateCompany">
+        insert into update_company
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="updateId != null">update_id,</if>
+            <if test="hrId != null">hr_id,</if>
+            <if test="companyId != null">company_id,</if>
+            <if test="companyName != null and companyName != ''">company_name,</if>
+            <if test="companyUscc != null and companyUscc != ''">company_USCC,</if>
+            <if test="companyBrn != null and companyBrn != ''">company_BRN,</if>
+            <if test="companyOpstatus != null and companyOpstatus != ''">company_OpStatus,</if>
+            <if test="companyComptype != null and companyComptype != ''">company_CompType,</if>
+            <if test="companyBusscope != null and companyBusscope != ''">company_BusScope,</if>
+            <if test="companyIndsector != null and companyIndsector != ''">company_IndSector,</if>
+            <if test="companyLegalrep != null and companyLegalrep != ''">company_LegalRep,</if>
+            <if test="companyRegcap != null and companyRegcap != ''">company_RegCap,</if>
+            <if test="companyEstdate != null and companyEstdate != ''">company_EstDate,</if>
+            <if test="companyOpperiod != null and companyOpperiod != ''">company_OpPeriod,</if>
+            <if test="companyRegauth != null and companyRegauth != ''">company_RegAuth,</if>
+            <if test="companyRegaddr != null and companyRegaddr != ''">company_RegAddr,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="updateId != null">#{updateId},</if>
+            <if test="hrId != null">#{hrId},</if>
+            <if test="companyId != null">#{companyId},</if>
+            <if test="companyName != null and companyName != ''">#{companyName},</if>
+            <if test="companyUscc != null and companyUscc != ''">#{companyUscc},</if>
+            <if test="companyBrn != null and companyBrn != ''">#{companyBrn},</if>
+            <if test="companyOpstatus != null and companyOpstatus != ''">#{companyOpstatus},</if>
+            <if test="companyComptype != null and companyComptype != ''">#{companyComptype},</if>
+            <if test="companyBusscope != null and companyBusscope != ''">#{companyBusscope},</if>
+            <if test="companyIndsector != null and companyIndsector != ''">#{companyIndsector},</if>
+            <if test="companyLegalrep != null and companyLegalrep != ''">#{companyLegalrep},</if>
+            <if test="companyRegcap != null and companyRegcap != ''">#{companyRegcap},</if>
+            <if test="companyEstdate != null and companyEstdate != ''">#{companyEstdate},</if>
+            <if test="companyOpperiod != null and companyOpperiod != ''">#{companyOpperiod},</if>
+            <if test="companyRegauth != null and companyRegauth != ''">#{companyRegauth},</if>
+            <if test="companyRegaddr != null and companyRegaddr != ''">#{companyRegaddr},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUpdateCompany" parameterType="UpdateCompany">
+        update update_company
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="hrId != null">hr_id = #{hrId},</if>
+            <if test="companyId != null">company_id = #{companyId},</if>
+            <if test="companyName != null and companyName != ''">company_name = #{companyName},</if>
+            <if test="companyUscc != null and companyUscc != ''">company_USCC = #{companyUscc},</if>
+            <if test="companyBrn != null and companyBrn != ''">company_BRN = #{companyBrn},</if>
+            <if test="companyOpstatus != null and companyOpstatus != ''">company_OpStatus = #{companyOpstatus},</if>
+            <if test="companyComptype != null and companyComptype != ''">company_CompType = #{companyComptype},</if>
+            <if test="companyBusscope != null and companyBusscope != ''">company_BusScope = #{companyBusscope},</if>
+            <if test="companyIndsector != null and companyIndsector != ''">company_IndSector = #{companyIndsector},</if>
+            <if test="companyLegalrep != null and companyLegalrep != ''">company_LegalRep = #{companyLegalrep},</if>
+            <if test="companyRegcap != null and companyRegcap != ''">company_RegCap = #{companyRegcap},</if>
+            <if test="companyEstdate != null and companyEstdate != ''">company_EstDate = #{companyEstdate},</if>
+            <if test="companyOpperiod != null and companyOpperiod != ''">company_OpPeriod = #{companyOpperiod},</if>
+            <if test="companyRegauth != null and companyRegauth != ''">company_RegAuth = #{companyRegauth},</if>
+            <if test="companyRegaddr != null and companyRegaddr != ''">company_RegAddr = #{companyRegaddr},</if>
+        </trim>
+        where update_id = #{updateId}
+    </update>
+
+    <delete id="deleteUpdateCompanyByUpdateId" parameterType="Long">
+        delete from update_company where update_id = #{updateId}
+    </delete>
+
+    <delete id="deleteUpdateCompanyByUpdateIds" parameterType="String">
+        delete from update_company where update_id in 
+        <foreach item="updateId" collection="array" open="(" separator="," close=")">
+            #{updateId}
+        </foreach>
+    </delete>
+</mapper>
