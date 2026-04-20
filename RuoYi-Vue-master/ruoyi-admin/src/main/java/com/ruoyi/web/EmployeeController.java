@@ -42,7 +42,7 @@ public class EmployeeController extends BaseController {
     public AjaxResult employeesignup(@RequestParam String seekergender,@RequestParam String phone,@RequestParam String pwd,@RequestParam String signupname,@RequestParam String seekeremail,@RequestParam String seekerdate,@RequestParam String seekerisedu) throws ParseException {
         Seeker temseker = seekerService.selectSeekerBySeekerTel(phone);
         if(temseker!=null){//存在注册失败
-            new AjaxResult(1,"已经存在该求职者账号,请直接登录");
+            return AjaxResult.error("已经存在该求职者账号,请直接登录");
         }
         System.out.println("进入求职者注册");
         Seeker seeker=new Seeker();

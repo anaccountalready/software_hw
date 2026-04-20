@@ -33,7 +33,8 @@ public class MyloginViewController  {
 
        if(msg.equals("请进行注册")||msg.equals("密码错误")||msg.equals("登录出现了非HR和seeker用户"))
        {
-           return new AjaxResult(1,msg);}
+           return AjaxResult.error(msg);
+       }
        else{
           /* try {
                response.setCharacterEncoding("UTF-8");

@@ -36,7 +36,7 @@ public class HrviewController extends BaseController {
     public AjaxResult hrsignup(@RequestParam("signupname")String name, @RequestParam("phone")String phone, @RequestParam("pwd")String pwd, @RequestParam("hrpos")String hrpos, @RequestParam("hrcompany") Long hrcompany){
         Hr temhr = hrService.selectHrByHrphone(phone);
         if(temhr!=null){//存在注册失败
-            return new AjaxResult(1,"已经存在该HR账号,请直接登录");
+            return AjaxResult.error("已经存在该HR账号,请直接登录");
         }
         Hr hr=new Hr();
       hr.setHrTel(phone);
