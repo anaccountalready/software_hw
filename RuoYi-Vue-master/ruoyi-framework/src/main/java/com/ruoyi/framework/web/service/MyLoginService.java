@@ -176,13 +176,16 @@ public class MyLoginService {
         String token = request.getParameter("token");
         if(token.equals("notoken")){
             System.out.println("没有登录");
-            return new AjaxResult(1,"请先进行登录");
+            return AjaxResult.error("请先进行登录");
         }
         else {
             System.out.println("有登录用户"+token);
             String loginrule = myTokenService.getloginrole(token);
             Long ruleid = myTokenService.getloginid(token);
-            return new AjaxResult(200,loginrule,ruleid);
+            AjaxResult ajax = AjaxResult.success();
+            ajax.put("msg", loginrule);
+            ajax.put("data", ruleid);
+            return ajax;
         }
 
     }
@@ -200,8 +203,9 @@ public class MyLoginService {
             if(loginrule.equals("employeelogin")){
                 return new AjaxResult(200,seekerService.selectSeekerBySeekerId(ruleid).getSeekerName(),"seekerlogin");
             }
-            else if(loginrule.equals("hrlogin")){}
-            return new AjaxResult(200,hrService.selectHrByHrId(ruleid).getHrName(),"hrlogin");
+            else {
+                return new AjaxResult(200,hrService.selectHrByHrId(ruleid).getHrName(),"hrlogin");
+            }
         }
     }
     //根据登录信息确定当前登录用户是表中的哪个
