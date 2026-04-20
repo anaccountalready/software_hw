@@ -80,8 +80,8 @@ public class CompanyviewController extends BaseController {
         }
     @RequestMapping("/companysignuplist")
     public List<Company> hrsignupCompanylist(){
-        //System.out.println("进来了");
-        //System.out.println(companyService.selectCompanyAll());
+        System.out.println("进来了");
+        System.out.println(companyService.selectCompanyAll());
         return companyService.selectCompanyAll();
     }
     @Autowired
@@ -125,7 +125,7 @@ public class CompanyviewController extends BaseController {
         registerCompany.setCompanyRegaddr(registeraddr);
         registerCompany.setCompanyId(Long.valueOf(updatecomid));
         registerCompany.setHrId(Long.valueOf(updatecomhrid));
-        //companyService.deleteCompanyByCompanyId(Long.valueOf(updatecomid));
+        companyService.deleteCompanyByCompanyId(Long.valueOf(updatecomid));
         return toAjax(updateCompanyService.insertUpdateCompany(registerCompany));
 
 
