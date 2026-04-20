@@ -40,6 +40,138 @@ module.exports = {
         pathRewrite: {
           ['^' + process.env.VUE_APP_BASE_API]: ''
         }
+      },
+      '/system': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/mylogin': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/mycheckloginuser': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/mylogingetusername': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/blogpage': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/blogsearch': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/blogdetail': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/blogshowlist': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/manageblogpage': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/posteditblog': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/deleteblog': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/editblog': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/postblog': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/hrsignup': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/employeesignup': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/companysignuplist': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/companysignup': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/updatecompanydetail': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/seekerdetail': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/hrdetail': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/updatehrdetail': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/updateseekerdetail': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/blogcomments': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/postcomment': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/jobpost': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/approve': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/reject': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/resumedetail': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/searchResumes': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/showseekerprogressofapplication': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/addresume': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/updatejobdetail': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
+      },
+      '/myabout': {
+        target: `http://localhost:8080`,
+        changeOrigin: true
       }
     },
     disableHostCheck: true

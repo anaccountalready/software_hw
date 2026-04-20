@@ -30,7 +30,7 @@ public class BlogviewController extends BaseController {
         Map<String,Integer> map = new HashMap<String,Integer>();
         map.put("from",from);
         map.put("to",to);
-        //System.out.println(blogDetailsService.selectBlogAll());
+        System.out.println(blogDetailsService.selectBlogAll());
         return blogDetailsService.selectBlogAll();
     }
     @RequestMapping("/manageblogpage")
@@ -58,7 +58,7 @@ public class BlogviewController extends BaseController {
         Map<String,Integer> map = new HashMap<String,Integer>();
         map.put("from",from);
         map.put("to",to);
-        //System.out.println(blogDetailsService.selectBlogAllfromto(map));
+        System.out.println(blogDetailsService.selectBlogAllfromto(map));
         return blogDetailsService.selectBlogAllfromto(map);
     }
 
@@ -72,7 +72,7 @@ public class BlogviewController extends BaseController {
         views=views+1;
         blogDetails.setBlogViews(views);
         blogDetailsService.updateBlogDetails(blogDetails);
-        //System.out.println("更新后的views"+views+"select="+blogDetailsService.selectBlogDetailsByBlogId(Long.valueOf(id)).getBlogViews());
+        System.out.println("更新后的views"+views+"select="+blogDetailsService.selectBlogDetailsByBlogId(Long.valueOf(id)).getBlogViews());
         return blogDetailsService.selectBlogDetailsByBlogId(Long.valueOf(id));
     }
     @RequestMapping("/deleteblog")

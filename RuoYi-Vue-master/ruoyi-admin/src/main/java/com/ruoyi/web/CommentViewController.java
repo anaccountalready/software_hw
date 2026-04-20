@@ -28,9 +28,9 @@ public class CommentViewController extends BaseController {
     private MyTokenService myTokenService;
     @RequestMapping("/blogcomments")
     public List<Comment> blogcomments(@RequestParam("id") String id){
-        //System.out.println("blog="+id);
+        System.out.println("blog="+id);
 
-        //System.out.println(commentService.selectCommentByBlogId(Long.valueOf(id)));
+        System.out.println(commentService.selectCommentByBlogId(Long.valueOf(id)));
         return commentService.selectCommentByBlogId(Long.valueOf(id));
 
     }
